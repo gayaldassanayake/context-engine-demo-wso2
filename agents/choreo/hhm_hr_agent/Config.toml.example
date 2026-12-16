@@ -1,0 +1,12 @@
+# OpenAI
+openAiApiKey = "<your-openai-api-key>"
+# model = "gpt-5.4-mini"
+
+# Context Engine
+hhmContextEngineUrl = "https://<context-engine-host>/v1/mcp"
+hhmContextEngineToken = "<your-context-engine-token>"
+# hhmContextEngineTimeout = 120
+
+# Chat service
+# chatPort = 8000
+# chatTimeout = 300

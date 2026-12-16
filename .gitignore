@@ -22,3 +22,29 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Secrets and local config
+Config.toml
+.env
+.env.*
+!Config.toml.example
+
+# Ballerina
+target/
+generated/
+trace_enabled.bal
+_agent_chat.bal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data
+agents/choreo/hhm_hr_rag_agent/postgres/data/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
