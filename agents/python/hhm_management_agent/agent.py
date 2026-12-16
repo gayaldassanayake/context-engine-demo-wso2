@@ -15,7 +15,7 @@ from datetime import date
 from typing import Any
 
 from langchain.agents import create_agent
-from langchain.agents.middleware import ModelRequest, dynamic_prompt
+from langchain.agents.middleware import ModelRequest, ToolCallRequest, ToolErrorMiddleware, dynamic_prompt
 from langchain_core.messages import AIMessage
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_openai import ChatOpenAI
@@ -106,12 +106,17 @@ def build_agent(cfg: Config, tools: list[Any]) -> Any:
             additional_guidance=cfg.additional_guidance,
         )
 
+    # A tool call left without a reply in the thread makes OpenAI reject every later turn.
+    def tool_failed(error: Exception, request: ToolCallRequest) -> str:
+        log.warning("Tool %s failed: %s", request.tool_call["name"], describe_error(error))
+        return "The context engine call failed. Tell the user you couldn't search the records."
+
     # Conversation state keyed on thread_id (the chat session_id), so a
     # follow-up such as "and who looks after them?" sees the answer before it.
     return create_agent(
         model=llm,
         tools=tools,
-        middleware=[system_prompt],
+        middleware=[system_prompt, ToolErrorMiddleware(tool_failed)],
         checkpointer=InMemorySaver(),
     )
 
