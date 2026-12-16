@@ -78,3 +78,10 @@ function convertsODataDates() {
     json r = convertODataDates({d: "/Date(1736121600000)/", n: [{d: "/Date(-86400000)/"}], s: "x"});
     test:assertEquals(r, {d: "2025-01-06", n: [{d: "1969-12-31"}], s: "x"});
 }
+
+@test:Config {groups: ["live"]}
+function paymentsStayReadOnlyAfterSetConfig() returns error? {
+    _ = check queryReadOnly("SELECT set_config('default_transaction_read_only', 'off', false)");
+    record {}[]|error write = queryReadOnly("CREATE TEMP TABLE scratch AS SELECT 1 AS n");
+    test:assertTrue(write is error && write.message().includes("read-only"));
+}

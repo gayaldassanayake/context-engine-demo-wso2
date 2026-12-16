@@ -58,15 +58,21 @@ isolated function queryPayments(string sql) returns string {
     if guard is error {
         return "Error: " + guard.message();
     }
-    do {
-        sql:ParameterizedQuery q = ``;
-        q.strings = [sql].cloneReadOnly();
+    record {}[]|error result = queryReadOnly(sql);
+    return result is error ? "Error: " + result.message() : trimResult(result.toJson());
+}
+
+# Runs the query in a READ ONLY transaction, so it cannot write even if it changes the session's defaults.
+isolated function queryReadOnly(string sql) returns record {}[]|error {
+    sql:ParameterizedQuery q = ``;
+    q.strings = [sql].cloneReadOnly();
+    transaction {
+        _ = check postgresClient->execute(`SET TRANSACTION READ ONLY`);
         stream<record {}, error?> rows = postgresClient->query(q);
         record {}[] result = check from record {} row in rows
             select row;
-        return trimResult(result.toJson());
-    } on fail error e {
-        return "Error: " + e.message();
+        check commit;
+        return result;
     }
 }
 

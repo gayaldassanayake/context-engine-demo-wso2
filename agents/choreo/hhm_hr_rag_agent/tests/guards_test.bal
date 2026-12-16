@@ -72,3 +72,9 @@ function testRejectsSetConfig() {
     test:assertTrue(checkReadOnlyQuery("select PG_CATALOG.SET_CONFIG('default_transaction_read_only', 'off', false)") is error);
     test:assertEquals(checkReadOnlyQuery("SELECT current_setting('default_transaction_read_only')"), ());
 }
+
+@test:Config {}
+function testRejectsUnicodeEscapedIdentifier() {
+    test:assertTrue(checkReadOnlyQuery(
+            "SELECT pg_catalog.U&\"set\\005fconfig\"('default_transaction_read_only', 'off', false)") is error);
+}
