@@ -6,11 +6,17 @@ The [docs site][site] explains the engine and the scenario, shows where it beats
 
 | Agent | Language | Guide |
 | --- | --- | --- |
-| [`hhm_hr_agent`](agents/choreo/hhm_hr_agent) | Ballerina, built with the Choreo Labs Agent Builder | [Connect the Choreo Labs Agent][choreo-guide] |
+| [`hhm_hr_agent`](agents/choreo/hhm_hr_agent) | Ballerina, built with the [Choreo Agent Builder](https://choreolabs.com/agent-builder/) | [Connect the Choreo Labs Agent][choreo-guide] |
 | [`hhm_management_agent`](agents/python/hhm_management_agent) | Python (LangGraph) | [Connect the Python Agent][python-guide] |
 | [`hhm_hr_rag_agent`](agents/choreo/hhm_hr_rag_agent) | Ballerina | Baseline without the Context Engine: it queries the source systems directly and searches the Drive PDFs. See its [README](agents/choreo/hhm_hr_rag_agent/README.md). |
 
 Each agent reads its settings from a local `Config.toml` (Ballerina) or environment variables (Python). Copy the `Config.toml.example` next to an agent to start; the real `Config.toml` and `.env` files are ignored by git.
+
+## Run or deploy an agent
+
+- `hhm_hr_agent`: [run it locally](agents/choreo/hhm_hr_agent/README.md#run-it-locally) or [deploy it to Choreo Cloud](agents/choreo/hhm_hr_agent/README.md#deploy-to-choreo-cloud).
+- `hhm_management_agent`: [run it locally](agents/python/hhm_management_agent/README.md#run-it-locally) or [deploy it to Choreo Cloud](agents/python/hhm_management_agent/README.md#deploy-to-choreo-cloud).
+- `hhm_hr_rag_agent`: [run it locally](agents/choreo/hhm_hr_rag_agent/README.md#run). It has no Choreo Cloud guide.
 
 [site]: https://gayaldassanayake.github.io/context-engine-demo/
 [choreo-guide]: https://gayaldassanayake.github.io/context-engine-demo/connect/choreo-labs-agent
