@@ -30,7 +30,13 @@ ALTER ROLE hhm_indexer SET search_path = rag, public;
 CREATE SCHEMA IF NOT EXISTS rag AUTHORIZATION hhm_indexer;
 GRANT CONNECT ON DATABASE hhm TO hhm_indexer;
 REVOKE ALL ON SCHEMA rag FROM PUBLIC;
-REVOKE ALL ON SCHEMA rag FROM hhm_reader;
+DO \$\$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'hhm_reader') THEN
+    REVOKE ALL ON SCHEMA rag FROM hhm_reader;
+  END IF;
+END
+\$\$;
 GRANT USAGE ON SCHEMA public TO hhm_indexer;
 SQL
 

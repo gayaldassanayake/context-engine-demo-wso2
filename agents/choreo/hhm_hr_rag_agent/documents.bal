@@ -172,11 +172,14 @@ isolated function indexDriveDocuments() returns int|error {
     }
     SyncPlan plan = planSync(listed, indexed);
     int failed = 0;
+    int removedCount = 0;
     foreach IndexedFile file in plan.toRemove {
         error? removed = removeDocument(file.fileId);
         if removed is error {
             failed += 1;
             log:printWarn(string `Could not remove ${file.fileName}: ${removed.message()}`);
+        } else {
+            removedCount += 1;
         }
     }
     drive:Client driveClient = check new ({
@@ -211,7 +214,7 @@ isolated function indexDriveDocuments() returns int|error {
         offset += batch.length();
     }
     int total = check storedChunks();
-    log:printInfo(string `Synced documents: ${added} added, ${updated} updated, ${plan.toRemove.length() - failed} removed, ${plan.unchanged} unchanged, ${failed} failed (${total} chunks total)`);
+    log:printInfo(string `Synced documents: ${added} added, ${updated} updated, ${removedCount} removed, ${plan.unchanged} unchanged, ${failed} failed (${total} chunks total)`);
     return total;
 }
 

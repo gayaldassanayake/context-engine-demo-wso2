@@ -77,7 +77,7 @@ openAiApiKey = "<your-openai-api-key>"
 
 ## Model provider
 
-The agent uses OpenAI through [`ballerinax/ai.openai`](https://central.ballerina.io/ballerinax/ai.openai/latest), with the model set by `model` in `Config.toml` (default `gpt-5.4-mini`). To use another provider, change `modelProvider` in `connections.bal`:
+The agent uses OpenAI through [`ballerinax/ai.openai`](https://central.ballerina.io/ballerinax/ai.openai/latest), with the model set by `model` in `Config.toml` (default `gpt-5.4-mini`). To use another provider, change `modelProvider` in `connections.bal`. `openAiApiKey` is a required configurable, so either keep a placeholder value for it in `Config.toml` or remove its declaration from `config.bal`:
 
 - **WSO2 default model provider:** `ai:getDefaultModelProvider()` needs no API key of your own. In VS Code, run **Ballerina: Configure default WSO2 model provider**, which adds `[ballerina.ai.wso2ProviderConfig]` to `Config.toml`.
 - **Other providers:** [`ballerinax/ai.anthropic`](https://central.ballerina.io/ballerinax/ai.anthropic/latest), [`ballerinax/ai.azure`](https://central.ballerina.io/ballerinax/ai.azure/latest), [`ballerinax/ai.ollama`](https://central.ballerina.io/ballerinax/ai.ollama/latest), [`ballerinax/ai.mistral`](https://central.ballerina.io/ballerinax/ai.mistral/latest) and [`ballerinax/ai.deepseek`](https://central.ballerina.io/ballerinax/ai.deepseek/latest). Each provides a `ModelProvider` you can use in place of the OpenAI one.

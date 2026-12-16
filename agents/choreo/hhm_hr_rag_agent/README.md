@@ -55,11 +55,11 @@ Settings (environment overrides `Config.toml`):
 
 ### Vector store
 
-`postgres/setup_vectors.sh` is idempotent and also runs at the end of `setup.sh`. To add it to an existing database, generate a password, put it in `Config.toml` as `vectorStorePassword`, switch the container to the pgvector image (`docker compose up -d` in `postgres/`, which keeps the volume) and run `./postgres/setup_vectors.sh`. It enables the `vector` extension, creates the `hhm_indexer` login role (search path `rag, public`) and the schema `rag` owned by it, and revokes access to `rag` from everyone else. The agent creates `rag.vector_store` (1536 dimensions, `text-embedding-3-small`) and `rag.indexed_files` itself on first start.
+`postgres/setup_vectors.sh` is idempotent and also runs at the end of `setup.sh`. To add it to an existing database, generate a password, put it in `Config.toml` as `vectorStorePassword`, switch the container to the pgvector image (`HHM_PG_PASSWORD=<password> docker compose -f postgres/docker-compose.yml up -d` from this folder, which keeps the volume; Compose needs `HHM_PG_PASSWORD` set, and the existing database keeps its original password) and run `./postgres/setup_vectors.sh`. It enables the `vector` extension, creates the `hhm_indexer` login role (search path `rag, public`) and the schema `rag` owned by it, and revokes access to `rag` from everyone else. The agent creates `rag.vector_store` (1536 dimensions, `text-embedding-3-small`) and `rag.indexed_files` itself on first start.
 
-To force a full re-index, drop the schema content: `docker compose exec postgres psql -U hhm -d hhm -c 'DROP SCHEMA rag CASCADE'`, then run `./postgres/setup_vectors.sh` to recreate it.
+To force a full re-index, drop the schema content: `HHM_PG_PASSWORD=<password> docker compose -f postgres/docker-compose.yml exec postgres psql -U hhm -d hhm -c 'DROP SCHEMA rag CASCADE'`, then run `./postgres/setup_vectors.sh` to recreate it.
 
-To reset and re-run setup: `HHM_PG_PASSWORD=<password> docker compose down -v` in `postgres/`, then `./postgres/setup.sh` again.
+To reset and re-run setup, run `HHM_PG_PASSWORD=<password> docker compose -f postgres/docker-compose.yml down -v` from this folder, then `./postgres/setup.sh <dataset-repo-dir>` again.
 
 ## Run
 

@@ -1,5 +1,6 @@
 import ballerina/ai;
 import ballerina/sql;
+import ballerina/time;
 import ballerina/url;
 
 final string:RegExp DATE_FORMAT = re `\d{4}-\d{2}-\d{2}`;
@@ -71,7 +72,7 @@ isolated function queryPayments(string sql) returns string {
 
 # Looks up employees in SAP SuccessFactors (PerPerson) and returns personIdExternal,
 # personalInfoNav (firstName, lastName, startDate) and emailNav (emailAddress) as JSON.
-# startDate: the date the person joined the company, as YYYY-MM-DD.
+# startDate: the effective start date of the person's current personal-information record, as YYYY-MM-DD (not the joining date).
 #
 # + filter - optional OData $filter expression, e.g. personalInfoNav/lastName eq 'Smith'
 # or personalInfoNav/startDate ge datetime'2025-01-01T00:00:00'
@@ -102,9 +103,10 @@ isolated function listCalendarEvents(string fromDate, string toDate, string? tex
     if !DATE_FORMAT.isFullMatch(fromDate) || !DATE_FORMAT.isFullMatch(toDate) {
         return "Error: dates must be YYYY-MM-DD";
     }
-    string query = string `timeMin=${fromDate}T00:00:00Z&timeMax=${toDate}T23:59:59Z&singleEvents=true`
-        + "&orderBy=startTime&maxResults=250";
     do {
+        string timeMax = time:utcToString(time:utcAddSeconds(check time:utcFromString(toDate + "T00:00:00Z"), 86400));
+        string query = string `timeMin=${fromDate}T00:00:00Z&timeMax=${timeMax}&singleEvents=true`
+            + "&orderBy=startTime&maxResults=250";
         if text is string && text.trim() != "" {
             query += "&q=" + check url:encode(text, "UTF-8");
         }

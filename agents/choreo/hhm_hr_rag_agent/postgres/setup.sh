@@ -67,6 +67,7 @@ BEGIN
 END
 \$\$;
 ALTER ROLE hhm_reader PASSWORD '$READER_PASSWORD';
+ALTER ROLE hhm_reader SET default_transaction_read_only = on;
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM hhm_reader;
 GRANT CONNECT ON DATABASE hhm TO hhm_reader;
 GRANT USAGE ON SCHEMA public TO hhm_reader;
