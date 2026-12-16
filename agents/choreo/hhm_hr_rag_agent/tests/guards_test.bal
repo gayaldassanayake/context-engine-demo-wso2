@@ -65,3 +65,10 @@ function testTrimResultKeepsEscapes() returns error? {
     json original = {"n": "x\"y"};
     test:assertEquals(check trimResult(original).fromJsonString(), original);
 }
+
+@test:Config {}
+function testRejectsSetConfig() {
+    test:assertTrue(checkReadOnlyQuery("SELECT set_config('default_transaction_read_only','off',false)") is error);
+    test:assertTrue(checkReadOnlyQuery("select PG_CATALOG.SET_CONFIG('default_transaction_read_only', 'off', false)") is error);
+    test:assertEquals(checkReadOnlyQuery("SELECT current_setting('default_transaction_read_only')"), ());
+}
