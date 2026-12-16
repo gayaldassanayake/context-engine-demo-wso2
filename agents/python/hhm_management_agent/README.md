@@ -129,6 +129,12 @@ flowchart LR
    | Port | `8000` |
    | LLM provider and MCP server | None, unless you use a Choreo Cloud LLM provider. The agent calls the engine itself. |
 
+   ![Agent details](images/python-01-agent-details.jpg)
+
+   ![Repository details](images/python-02-repository.jpg)
+
+   ![Build and agent type](images/python-03-build-and-type.jpg)
+
 4. **Add the environment variables.**
 
    | Variable | What it holds | Secret |
@@ -139,7 +145,13 @@ flowchart LR
 
    To override the model, also set `LLM_MODEL`. To use a Choreo Cloud LLM provider instead of your own key, set `USE_LLM_PROVIDER=true` in place of `OPENAI_API_KEY` and attach the provider to the agent. Choreo Cloud then sets `LLM_PROVIDER_URL` and `LLM_PROVIDER_KEY`.
 
+   ![Environment variables](images/python-04-environment-variables.jpg)
+
 5. **Build and deploy.** **Create and deploy** starts the first build from the branch. It takes about five minutes, and then the platform deploys the agent to the Development environment. To change the environment variables later, edit them under **Configurations and Secrets** and redeploy. After you push new code, trigger a new build and deploy it.
+
+   ![Builds](images/python-05-build.jpg)
+
+   ![Deployment](images/python-06-deploy.jpg)
 
 To call the agent from outside the console, use the invoke URL on the agent's overview page with an API key from **Security → Credentials**.
 
@@ -154,4 +166,6 @@ Ask in **Try it** on Choreo Cloud, with `curl`, or with `cli.py`:
 
 Simple questions come back in seconds; questions that span many records take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. If it does, send the question again. Each run, including the `get_context` calls, appears under **Observability → Traces**.
 
-The full walkthrough, with screenshots, is in the [Python Agent guide](https://gayaldassanayake.github.io/context-engine-demo/connect/python-agent).
+![Try it](images/python-07-try-it.jpg)
+
+The full guide is on the [docs site](https://gayaldassanayake.github.io/context-engine-demo/connect/python-agent).
