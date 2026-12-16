@@ -24,12 +24,11 @@ Request:
 ```json
 {
   "session_id": "demo-1",
-  "message": "How much did clients pay us in November 2026?",
-  "context": {}
+  "message": "How much did clients pay us in November 2026?"
 }
 ```
 
-`session_id` and `context` are optional. Reuse the same `session_id` to continue a conversation; a request without one starts a new conversation.
+`session_id` is optional. Reuse the same `session_id` to continue a conversation; a request without one starts a new conversation.
 
 Response:
 
