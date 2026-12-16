@@ -10,3 +10,7 @@ hhmContextEngineToken = "<your-context-engine-token>"
 # Chat service
 # chatPort = 8000
 # chatTimeout = 300
+
+# Agent Builder chat (see the README)
+# [ballerina.http.defaultListenerConfig]
+# timeout = 300.0

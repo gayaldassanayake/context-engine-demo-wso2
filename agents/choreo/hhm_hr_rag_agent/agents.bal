@@ -1,7 +1,7 @@
 import ballerina/ai;
 import ballerina/http;
 import ballerina/log;
-import ballerinax/amp as _;
+import ballerinax/amp;
 
 final ai:Agent hhmRagAgent = check new (
     systemPrompt = {
@@ -17,13 +17,13 @@ Be concise and professional.`
     tools = [searchDocuments, querySalesforce, queryPayments, queryEmployees, listCalendarEvents]
 );
 
-listener http:Listener chatListener = new (chatPort, timeout = chatTimeout);
+listener amp:Listener chatListener = new (check new http:Listener(chatPort, timeout = chatTimeout));
 
-service / on chatListener {
-    resource function post chat(@http:Payload ChatRequest request) returns ChatResponse {
-        string|ai:Error result = hhmRagAgent.run(request.message, request.session_id);
+service amp:ChatService / on chatListener {
+    resource function post chat(@http:Payload amp:ChatRequest request) returns amp:ChatResponse|error {
+        string|ai:Error result = hhmRagAgent.run(request.message, request.sessionId);
         if result is ai:Error {
-            log:printError("Agent failed to answer", result, sessionId = request.session_id);
+            log:printError("Agent failed to answer", result, sessionId = request.sessionId);
             return {response: "Sorry, I couldn't get an answer for that right now. Please try again in a moment."};
         }
         return {response: result};

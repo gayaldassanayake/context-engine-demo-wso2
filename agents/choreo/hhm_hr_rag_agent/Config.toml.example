@@ -39,3 +39,7 @@ googleCalendarRefreshToken = "<google-calendar-refresh-token>"
 # googleDriveClientSecret = ""
 # googleDriveRefreshToken = ""
 # driveFolderId = ""
+
+# Agent Builder chat (see the README)
+# [ballerina.http.defaultListenerConfig]
+# timeout = 300.0

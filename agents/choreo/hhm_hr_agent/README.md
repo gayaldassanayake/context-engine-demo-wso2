@@ -4,7 +4,7 @@
 
 ## Overview
 
-The agent has one tool, `getContext`. The tool calls the Context Engine's `get_context` tool over MCP and returns the statements that answer the query, in rank order, with the evidence behind each. The model decides when to call it and writes the answer from what comes back. If the engine has nothing on a question, the agent says so instead of guessing.
+The agent reaches the Context Engine through an MCP toolkit. At startup the toolkit reads the engine's tools over MCP, with their names, descriptions and input schemas, so a new or changed engine tool reaches the agent without a code change. Today the engine has one tool, `get_context`, which returns the statements that answer a query, in rank order, with the evidence behind each. The model decides when to call it and writes the answer from what comes back. If the engine has nothing on a question, the agent says so instead of guessing.
 
 The agent connects to the engine's MCP endpoint over streamable HTTP and sends the engine token as `Authorization: Bearer <token>`. It uses an OpenAI model by default; [Model provider](#model-provider) explains how to switch.
 
@@ -26,18 +26,17 @@ Request:
 }
 ```
 
-The agent also accepts `sessionId` in place of `session_id`. One of them is required. Reuse the same session ID to continue a conversation.
+`session_id` and `message` are required, and `context` is optional. Reuse the same `session_id` to continue a conversation.
 
 Response:
 
 ```json
 {
-  "response": "<answer>",
-  "message": "<answer>"
+  "response": "<answer>"
 }
 ```
 
-Both fields carry the same answer, because the Choreo Cloud chat contract reads `response` and some chat clients read `message`.
+This is Agent Manager's chat contract. The service is an `amp:ChatService` on an `amp:Listener` from [`ballerinax/amp`](https://central.ballerina.io/ballerinax/amp/latest), so Agent Manager can chat with it once deployed.
 
 ## Before you start
 
@@ -97,6 +96,17 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' -d '{
 }'
 ```
 
+### Chat in Agent Builder
+
+To chat with the agent inside Agent Builder, open the `hhmHrAgent` node's menu and pick **Chat**. Agent Builder adds `_agent_chat.bal`, a test-only chat service on the default HTTP listener (port 9090), and opens a chat panel. Restart the agent so the new service starts. The default listener times out after 60 seconds, and many answers take longer, so raise its timeout in `Config.toml`:
+
+```toml
+[ballerina.http.defaultListenerConfig]
+timeout = 300.0
+```
+
+`_agent_chat.bal` is gitignored. It is for local testing only.
+
 ## Deploy to Choreo Cloud
 
 [Choreo Cloud](https://console.cloud.choreolabs.com/agent-management) builds the agent from this repository, runs it in a Development environment, and adds an API endpoint, tracing and a chat window.
@@ -127,7 +137,7 @@ flowchart LR
    | Branch | `main` |
    | Project path | `/agents/choreo/hhm_hr_agent` |
    | Build type | Ballerina (the form starts on Python) |
-   | Auto instrumentation | On. Tracing needs `ballerinax/amp`, which the agent already imports. |
+   | Auto instrumentation | On. Tracing needs `ballerinax/amp`, which the agent already uses for its chat service. |
    | Agent type | Chat agent |
    | Port | `8000`, with the default TCP readiness check |
    | LLM provider and MCP server | None. The agent brings its own model and calls the engine itself. |

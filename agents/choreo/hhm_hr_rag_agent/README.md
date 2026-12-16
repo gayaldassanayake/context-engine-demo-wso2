@@ -2,6 +2,8 @@
 
 Answers questions from the source systems directly, with no Context Engine. A Ballerina AI agent (OpenAI) serves `POST /chat` on `chatPort` and calls read-only tools: SOQL against Salesforce, SQL against the local Postgres payments database, OData against SAP SuccessFactors, Google Calendar event listing, and retrieval over the Google Drive PDFs, indexed into pgvector in the same Postgres and synced with Drive at startup. It is a baseline for comparing against the Context Engine, so the tools only expose what the source systems themselves hold.
 
+The chat service is an `amp:ChatService` from [`ballerinax/amp`](https://central.ballerina.io/ballerinax/amp/latest) and follows Agent Manager's chat contract: `{session_id, message, context}` in, with `context` optional, and `{response}` out. Reuse the same `session_id` to continue a conversation.
+
 ## Configuration
 
 Copy `Config.toml.example` to `Config.toml` (gitignored) and fill in the values. Keys (names only):
@@ -68,3 +70,14 @@ bal run
 ```
 
 Syncs the Drive PDFs into the vector store, then serves `POST http://localhost:8001/chat`. On each start the agent lists the PDFs in the Drive folder tree and compares them with `rag.indexed_files`: new files are indexed, files whose modified time, name or folder changed are re-indexed, files gone from Drive are removed, and the rest are skipped. A file is recorded only after its chunks are stored, so a PDF that fails is skipped with a warning and retried on the next start. Up to 4 PDFs are indexed concurrently, each embedded in one batch. The log ends the sync with `Synced documents: N added, N updated, N removed, N unchanged, N failed (M chunks total)`. If Drive cannot be listed, the agent serves the existing index with a warning; with an empty index it fails to start. Needs the Drive settings in `Config.toml` and the vector store setup above.
+
+### Chat in Agent Builder
+
+To chat with the agent inside Agent Builder, open the `hhmRagAgent` node's menu and pick **Chat**. Agent Builder adds `_agent_chat.bal`, a test-only chat service on the default HTTP listener (port 9090), and opens a chat panel. Restart the agent so the new service starts. The default listener times out after 60 seconds, and many answers take longer, so raise its timeout in `Config.toml`:
+
+```toml
+[ballerina.http.defaultListenerConfig]
+timeout = 300.0
+```
+
+`_agent_chat.bal` is gitignored. It is for local testing only.
