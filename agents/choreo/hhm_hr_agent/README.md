@@ -49,7 +49,7 @@ Both fields carry the same answer, because the Choreo Cloud chat contract reads 
   ```
 
 - [Ballerina](https://ballerina.io/downloads/) installed.
-- The engine's MCP URL and an API token. The [connect guide](https://gayaldassanayake.github.io/context-engine-demo/connect/) explains where to get them.
+- The engine's MCP URL and an API token, from the **Connect → MCP** page of the Context Engine demo site. There, name the token, choose when it expires and select **Create token**. The page also shows the server URL.
 - An OpenAI API key.
 
 ## Settings
@@ -175,5 +175,3 @@ Ask in **Try it** on Choreo Cloud, or with `curl` locally:
 Each answer draws on several of the firm's systems. Simple questions come back in seconds; questions that span many records take longer. The first call after a deploy is slower while the agent warms up, and the console may show `504: upstream request timeout`. If it does, send the question again. Each run, including the `get_context` call, appears under **Observability → Traces**.
 
 ![Try it](images/10-try-it.jpg)
-
-The full guide is on the [docs site](https://gayaldassanayake.github.io/context-engine-demo/connect/choreo-labs-agent).
