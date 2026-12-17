@@ -47,4 +47,10 @@ agents/choreo/hhm_hr_rag_agent/postgres/data/
 # Editors and OS
 .vscode/
 .idea/
+
+# Docs site
+website/node_modules/
+website/build/
+website/.docusaurus/
+website/static/docs/
 .DS_Store
