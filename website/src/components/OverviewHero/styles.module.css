@@ -1,0 +1,295 @@
+.hero {
+  --oh-card: var(--ifm-background-color);
+  --oh-tint: color-mix(in srgb, var(--wso2-accent) 6%, var(--oh-card));
+  --oh-line: color-mix(in srgb, var(--wso2-text-muted) 45%, transparent);
+
+  container-type: inline-size;
+  margin: 0.25rem 0 1.25rem;
+}
+
+[data-theme='dark'] .hero {
+  --oh-card: var(--ifm-background-surface-color);
+  --oh-tint: color-mix(in srgb, var(--wso2-accent) 12%, var(--oh-card));
+}
+
+.layout {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  background: var(--wso2-well-bg);
+  border: 1px solid var(--wso2-border-subtle);
+  border-radius: 18px;
+}
+
+.ask,
+.answer,
+.engine {
+  width: 100%;
+  max-width: 26rem;
+  justify-self: center;
+}
+
+.eyebrow {
+  margin-bottom: 0.5em;
+  font-size: 0.84em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wso2-text-muted);
+}
+
+.bubble {
+  padding: 0.67em 0.91em;
+  font-weight: 600;
+  color: var(--wso2-heading-color);
+  background: var(--oh-card);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 12px 12px 12px 3px;
+}
+
+.engine {
+  position: relative;
+  padding: 0.5rem 0.5rem 0.3rem;
+  background: var(--oh-tint);
+  border: 1.5px solid var(--wso2-accent);
+  border-radius: 16px;
+}
+
+.engineName {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.04em;
+  font-weight: 700;
+  text-align: center;
+  color: var(--wso2-heading-color);
+}
+
+.card {
+  padding: 0.73em 0.91em;
+  background: var(--oh-card);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 12px;
+}
+
+.subject {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.16em;
+  font-weight: 700;
+  color: var(--wso2-heading-color);
+}
+
+.stmt {
+  font-weight: 600;
+  color: var(--wso2-heading-color);
+}
+
+.source {
+  margin-top: 0.6em;
+  padding-top: 0.6em;
+  font-size: 0.9em;
+  color: var(--wso2-text-muted);
+  border-top: 1px dashed var(--wso2-surface-border);
+}
+
+.arrow {
+  position: relative;
+  justify-self: center;
+  width: 2px;
+  height: 1rem;
+  background: var(--oh-line);
+}
+
+.arrow::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  bottom: -2px;
+  border-top: 7px solid var(--oh-line);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wide {
+  display: none;
+}
+
+.edge {
+  stroke: color-mix(in srgb, var(--wso2-text-muted) 24%, transparent);
+  stroke-width: 0.8;
+}
+
+.node {
+  fill: color-mix(in srgb, var(--wso2-text-muted) 38%, var(--oh-tint));
+}
+
+.halo {
+  paint-order: stroke;
+  stroke: var(--oh-tint);
+  stroke-linejoin: round;
+}
+
+.hint {
+  composes: halo;
+  stroke-width: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-anchor: middle;
+  fill: color-mix(in srgb, var(--wso2-text-muted) 75%, transparent);
+}
+
+.connector {
+  stroke: color-mix(in srgb, var(--wso2-accent) 55%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 3;
+  stroke-linecap: round;
+}
+
+.mergeIn {
+  stroke: var(--oh-line);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.tag rect {
+  fill: var(--oh-card);
+  stroke: var(--wso2-surface-border);
+}
+
+.tag text {
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--wso2-text-muted);
+}
+
+.pathGlow,
+.pathEdge {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pathGlow {
+  stroke: color-mix(in srgb, var(--wso2-accent) 18%, transparent);
+  stroke-width: 9;
+}
+
+.pathEdge {
+  stroke: var(--wso2-accent);
+  stroke-width: 2.75;
+}
+
+.pathNode {
+  fill: var(--wso2-accent);
+  stroke: var(--oh-tint);
+  stroke-width: 2.5;
+}
+
+.hub {
+  fill: var(--oh-card);
+  stroke: var(--wso2-accent);
+  stroke-width: 2.5;
+}
+
+.mergeRing {
+  fill: var(--oh-tint);
+  stroke: var(--wso2-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 2.5;
+}
+
+.edgeLabel,
+.nodeLabel,
+.nodeSource {
+  composes: halo;
+  stroke-width: 4px;
+  text-anchor: middle;
+}
+
+.edgeLabel {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--wso2-accent-text);
+}
+
+.nodeLabel {
+  font-size: 14.5px;
+  font-weight: 700;
+  fill: var(--wso2-heading-color);
+}
+
+.nodeSource {
+  font-size: 12.5px;
+  fill: var(--wso2-text-muted);
+}
+
+/* The overlay is laid out for an 820px-wide hero and scales with it. */
+@container (min-width: 640px) {
+  .layout {
+    display: block;
+    position: relative;
+    padding: 0;
+    font-size: min(0.82rem, 1.6cqw);
+    background: var(--oh-tint);
+    border: 1.5px solid var(--wso2-accent);
+  }
+
+  .engine {
+    max-width: none;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .engineName {
+    position: absolute;
+    top: 0.67em;
+    right: 1.1em;
+  }
+
+  .arrow,
+  .narrow {
+    display: none;
+  }
+
+  .wide {
+    display: block;
+  }
+
+  .ask,
+  .answer {
+    position: absolute;
+    z-index: 1;
+    max-width: none;
+  }
+
+  .ask {
+    top: 0.91em;
+    left: 0.91em;
+    width: 15.25em;
+  }
+
+  .answer {
+    right: 0.91em;
+    bottom: 0.91em;
+    width: 20.1em;
+  }
+
+  .engineName,
+  .ask > .eyebrow,
+  .answer > .eyebrow {
+    text-shadow:
+      0 0 2px var(--oh-tint),
+      0 0 4px var(--oh-tint),
+      0 0 6px var(--oh-tint);
+  }
+}

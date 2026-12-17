@@ -1,0 +1,34 @@
+:root {
+  --wso2-secondary-row-height: 0rem;
+}
+
+.navbar__logo,
+.navbar__logo img {
+  height: 26px;
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  color: var(--wso2-heading-color);
+}
+
+.navbar-sidebar__brand > .margin-right--md {
+  display: block;
+}
+
+.navbar-sidebar .navbar__title {
+  font-size: 13.5px;
+  letter-spacing: -0.015em;
+}
+
+.navbar-sidebar__brand .navbar__brand,
+.navbar-sidebar__brand > .margin-right--md {
+  margin-right: 0.5rem !important;
+}
+
+.navbar-sidebar .navbar__logo {
+  margin-right: 0.5rem;
+}

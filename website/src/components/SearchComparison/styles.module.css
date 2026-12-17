@@ -1,0 +1,232 @@
+.figure {
+  --sc-engine: var(--wso2-accent);
+  --sc-engine-text: var(--wso2-accent-text);
+  --sc-right: var(--ifm-color-success-darker);
+  --sc-wrong: var(--ifm-color-danger-darker);
+  --sc-row-bg: var(--ifm-background-color);
+
+  margin: 1.75rem 0 2rem;
+  padding: 1.5rem 1.25rem;
+  background: var(--ifm-background-color);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 18px;
+  container-type: inline-size;
+}
+
+[data-theme='dark'] .figure {
+  --sc-right: var(--ifm-color-success-lighter);
+  --sc-wrong: var(--ifm-color-danger-lighter);
+  --sc-row-bg: var(--ifm-background-color);
+  background: var(--ifm-background-surface-color);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wso2-text-muted);
+}
+
+.question {
+  margin: 0.4rem 0 1.1rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--wso2-heading-color);
+}
+
+.panel {
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--wso2-surface-border);
+}
+
+.panel + .panel {
+  margin-top: 0.9rem;
+}
+
+.search {
+  background: var(--ifm-background-surface-color);
+  border-color: var(--wso2-surface-border);
+}
+
+[data-theme='dark'] .search {
+  background: var(--ifm-background-color);
+}
+
+.engine {
+  background: color-mix(in srgb, var(--sc-engine) 8%, var(--sc-row-bg));
+  border-color: color-mix(in srgb, var(--sc-engine) 50%, transparent);
+}
+
+.why {
+  background: var(--wso2-well-bg);
+}
+
+.panelTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.search .panelTitle,
+.search .found {
+  color: var(--wso2-heading-color);
+}
+
+.engine .panelTitle,
+.engine .answer,
+.relation {
+  color: var(--sc-engine-text);
+}
+
+.panelSubtitle {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--wso2-text-muted);
+}
+
+.rows {
+  display: grid;
+  row-gap: 4px;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.hitRows {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+}
+
+.statementRows {
+  grid-template-columns: minmax(0, auto) max-content minmax(6rem, auto) auto;
+}
+
+.row {
+  display: grid;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  background: var(--sc-row-bg);
+  border: 1px solid var(--wso2-surface-border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+
+.rank {
+  font-family: var(--ifm-font-family-monospace);
+  color: var(--wso2-text-muted);
+}
+
+.mark {
+  font-weight: 800;
+}
+
+.right {
+  color: var(--sc-right);
+}
+
+.wrong {
+  color: var(--sc-wrong);
+}
+
+.hitTitle,
+.subject,
+.object {
+  color: var(--wso2-heading-color);
+}
+
+.subject,
+.object,
+.relation {
+  font-weight: 600;
+}
+
+.note {
+  font-weight: 600;
+  text-align: right;
+}
+
+.source {
+  font-size: 0.78rem;
+  color: var(--wso2-text-muted);
+  text-align: right;
+}
+
+.found,
+.answer {
+  margin-top: 0.85rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.missed {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--wso2-text-muted);
+}
+
+.whyTitle {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--wso2-heading-color);
+}
+
+.whyList {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.whyList li + li {
+  margin-top: 0.2rem;
+}
+
+@container (max-width: 640px) {
+  .hitRows {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .hit .note {
+    grid-column: 3;
+    text-align: left;
+  }
+
+  .statementRows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .source {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .figure {
+    padding: 1.1rem 0.85rem;
+  }
+
+  .panel {
+    padding: 0.85rem 0.8rem 0.9rem;
+  }
+}

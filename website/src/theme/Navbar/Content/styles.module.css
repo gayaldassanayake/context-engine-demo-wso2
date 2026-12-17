@@ -1,0 +1,50 @@
+.colorModeToggle {
+  flex-shrink: 0;
+}
+
+.logoZone {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.logoZone :global(.navbar__brand) {
+  min-width: 0;
+}
+
+.logoZone :global(.navbar__logo),
+.logoZone :global(.navbar__logo) img {
+  flex-shrink: 0;
+}
+
+.logoZone :global(.navbar__title) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The rule before the toggle, as in docs-integrator's header. */
+@media (min-width: 997px) {
+  .rightZone {
+    flex: 0 0 auto;
+    margin-left: 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .rightZone::before {
+    content: '';
+    flex: none;
+    align-self: center;
+    width: 1px;
+    height: 42px;
+    margin-right: 0.75rem;
+    background-color: var(--wso2-nav-divider);
+  }
+}
+
+/*
+Restore some Infima style that broke with CSS Cascade Layers
+See https://github.com/facebook/docusaurus/pull/11142
+ */
+:global(.navbar__items--right) > :last-child {
+  padding-right: 0;
+}

@@ -1,0 +1,33 @@
+.cta {
+  --cta-shadow: 0 12px 30px rgba(201, 79, 10, 0.3);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: var(--wso2-download-bg);
+  color: #ffffff !important;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: var(--cta-shadow);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme='dark'] .cta {
+  --cta-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cta:hover {
+  filter: brightness(1.08);
+}
+
+.cta svg {
+  transition: transform 0.2s ease;
+}
+
+.cta:hover svg {
+  transform: translateX(3px);
+}
