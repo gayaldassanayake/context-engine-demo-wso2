@@ -10,7 +10,8 @@ HHM Consulting is a fictional consulting firm whose data lives in Salesforce, SA
 | --- | --- | --- |
 | [`hhm_hr_agent`](agents/choreo/hhm_hr_agent) | Ballerina, built with the [Choreo Agent Builder](https://choreolabs.com/agent-builder/) | HR assistant. Answers questions about clients, engagements, people, documents, meetings, payments and policies. |
 | [`hhm_management_agent`](agents/python/hhm_management_agent) | Python (LangGraph) | Assistant for the Managing Partner. Answers questions about clients, payments, consultant availability, milestones and meetings. |
-| [`hhm_hr_rag_agent`](agents/choreo/hhm_hr_rag_agent) | Ballerina | Baseline without the Context Engine: it queries the source systems directly and searches the Drive PDFs. See its [README](agents/choreo/hhm_hr_rag_agent/README.md). |
+
+Additionally, [`hhm_hr_rag_agent`](agents/choreo/hhm_hr_rag_agent) (also in Ballerina), is available as a baseline to compare against, without the Context Engine. It queries the source systems directly and searches the Drive PDFs via Retrieval-Augmented Generation (RAG) as a tool.
 
 Each agent reads its settings from a local `Config.toml` (Ballerina) or environment variables (Python). Copy the `Config.toml.example` next to an agent to start; the real `Config.toml` and `.env` files are ignored by git.
 
