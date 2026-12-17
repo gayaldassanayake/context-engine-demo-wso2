@@ -1,6 +1,10 @@
 # Context Engine Demo Agents
 
-Demo agents for the Context Engine. HHM Consulting is a fictional consulting firm whose data lives in Salesforce, SAP SuccessFactors, PostgreSQL, Google Drive and Google Calendar. The Context Engine reads those systems, links them into a graph, and answers questions with the evidence behind each answer. These agents ask it questions over MCP.
+Sample AI Agents for the Context Engine Demo. 
+
+## Scenario
+
+HHM Consulting is a fictional consulting firm whose data lives in Salesforce, SAP SuccessFactors, PostgreSQL, Google Drive, and Google Calendar. The Context Engine Demo reads those systems, identifies relationships and maintains them in a Context Graph, and answers questions with the evidence and provenance behind each answer. The sample agents query it over MCP.
 
 | Agent | Language | About |
 | --- | --- | --- |
