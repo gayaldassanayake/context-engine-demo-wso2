@@ -1,0 +1,45 @@
+# OpenAI (model and document embeddings)
+openAiApiKey = "<your-openai-api-key>"
+# model = "gpt-5.4-mini"
+
+# Chat service
+# chatPort = 8001
+# chatTimeout = 300
+
+# Salesforce
+salesforceBaseUrl = "https://<your-org>.my.salesforce.com"
+salesforceClientId = "<your-salesforce-client-id>"
+salesforceClientSecret = "<your-salesforce-client-secret>"
+
+# PostgreSQL (read-only role)
+# postgresHost = "localhost"
+# postgresPort = 5434
+# postgresDatabase = "hhm"
+# postgresUser = "hhm_reader"
+postgresPassword = "<hhm-reader-password>"
+
+# Vector store (pgvector, schema rag)
+# vectorStoreUser = "hhm_indexer"
+vectorStorePassword = "<hhm-indexer-password>"
+
+# SAP SuccessFactors
+sfApiHost = "<successfactors-api-host>"
+sfCompanyId = "<successfactors-company-id>"
+sfUsername = "<successfactors-username>"
+sfPassword = "<successfactors-password>"
+
+# Google Calendar
+googleCalendarClientId = "<google-calendar-client-id>"
+googleCalendarClientSecret = "<google-calendar-client-secret>"
+googleCalendarRefreshToken = "<google-calendar-refresh-token>"
+# calendarId = ""
+
+# Google Drive (needed to index the PDFs)
+# googleDriveClientId = ""
+# googleDriveClientSecret = ""
+# googleDriveRefreshToken = ""
+# driveFolderId = ""
+
+# Agent Builder chat (see the README)
+# [ballerina.http.defaultListenerConfig]
+# timeout = 300.0
