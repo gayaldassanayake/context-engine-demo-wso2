@@ -55,7 +55,7 @@ function maskCode(content) {
       fence = m[1];
       block = [line];
     } else {
-      out.push(line.replace(/`[^`\n]+`/g, hold));
+      out.push(line.replace(/(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g, hold));
     }
   }
   if (fence) out.push(hold(block.join('\n')));
