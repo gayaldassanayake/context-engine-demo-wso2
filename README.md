@@ -14,5 +14,5 @@ Each agent reads its settings from a local `Config.toml` (Ballerina) or environm
 
 - `hhm_hr_agent`: [run it locally](agents/choreo/hhm_hr_agent/README.md#run-it-locally) or [deploy it to Choreo Cloud](agents/choreo/hhm_hr_agent/README.md#deploy-to-choreo-cloud).
 - `hhm_management_agent`: [run it locally](agents/python/hhm_management_agent/README.md#run-it-locally) or [deploy it to Choreo Cloud](agents/python/hhm_management_agent/README.md#deploy-to-choreo-cloud).
-- `hhm_hr_rag_agent`: [run it locally](agents/choreo/hhm_hr_rag_agent/README.md#run). It has no Choreo Cloud guide.
+- `hhm_hr_rag_agent`: [run it locally](agents/choreo/hhm_hr_rag_agent/README.md#run).
 
