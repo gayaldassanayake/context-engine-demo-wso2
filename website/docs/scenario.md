@@ -75,7 +75,7 @@ To see why plain document search misses answers like these, read [the engine vs 
 | [**Check**](#check) | See which entities and links an answer used, highlighted on the whole graph |
 | [**Graph**](#graph) | Browse the graph and an entity's relationships, and open the evidence and provenance behind any relationship |
 | [**Sources**](#sources) | Browse each source's records (demo only) |
-| [**API and MCP**](#api-and-mcp) | Use the engine from your own code over a REST API, or from an agent over MCP with one tool, `get_context` |
+| [**MCP and API**](#mcp-and-api) | Use the engine from an agent over MCP with one tool, `get_context`, or from your own code over a REST API |
 
 ### Ask
 
@@ -91,7 +91,7 @@ Type a question, or pick one under **Try a question**. The answer comes first, w
 
 ### Check
 
-**See in graph** highlights the answer's statements on the whole graph, so you can see which entities and links it used.
+The graph next to the answer highlights the entities and links its statements use. **Show in graph** on a statement picks out that statement, and **Open full page** shows the answer on the whole graph.
 
 ![An answer's statements highlighted in the graph](/img/demo/graph-answer-subgraph-close.jpg)
 
@@ -117,6 +117,6 @@ This page is only in the demo, so you can see the sample data the answers come f
 
 ![The Sources page](/img/demo/sources-overview.png)
 
-### API and MCP
+### MCP and API
 
-The **API** and **MCP** pages create a token and show how to call the engine with it. See [Connect Your Agent](./connect/index.md).
+The **MCP** and **API** pages create a token and show how to call the engine with it. See [Connect Your Agent](./connect/index.md).

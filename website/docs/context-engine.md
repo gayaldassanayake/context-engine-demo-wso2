@@ -78,7 +78,7 @@ The engine can search the graph in two ways, deterministic and agentic. Both ret
 
 An engine can also be set up to write a short answer from the returned statements. That answer is extra: the statements and their evidence are the result either way, and each statement names the passages or rows it was taken from, so you can follow it back to its record.
 
-In the demo site, the **Agentic search** switch on the Ask page picks the mode, and **See in graph** highlights the statements a result returned on the whole graph.
+In the demo site, the **Agentic search** switch on the Ask page picks the mode, and the graph next to each answer highlights the statements it returned.
 
 ![The statements behind one answer, highlighted in the graph](/img/demo/graph-answer-subgraph-close.jpg)
 
